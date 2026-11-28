@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dolar-manat-min-v1';
+const CACHE_NAME = 'dolar-manat-min-v2';
 const APP_FILES = [
   './index.html',
   './dolar-manat-hesaplayici.html',
@@ -29,5 +29,6 @@ self.addEventListener('fetch', event => {
     });
   }));
 });
+
 
 
