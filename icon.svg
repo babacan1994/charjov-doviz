@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#102a43"/>
+  <circle cx="238" cy="204" r="164" fill="#70d6c8"/>
+  <text x="238" y="264" text-anchor="middle" font-family="Arial,sans-serif" font-size="206" font-weight="700" fill="#102a43">$</text>
+  <circle cx="386" cy="328" r="72" fill="#ffffff"/>
+  <text x="386" y="351" text-anchor="middle" font-family="Arial,sans-serif" font-size="58" font-weight="700" fill="#176b87">M</text>
+  <text x="256" y="466" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#ffffff">Charjov Döviz</text>
+</svg>

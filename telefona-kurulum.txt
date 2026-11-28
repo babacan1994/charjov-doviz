@@ -1,0 +1,13 @@
+DOLAR MANAT MIŇ — GITHUB PAGES KURULUMU
+
+1. Zip paketini bilgisayarınıza indirin ve içindeki dosyaları bir klasöre çıkarın.
+2. GitHub'da yeni bir depo (repository) oluşturun. Örneğin: dolar-manat-hesaplayici
+3. Depoda Add file > Upload files ile klasörün içindeki dosyaların hepsini yükleyip kaydedin. index.html, manifest.json, service-worker.js ve simge dosyaları aynı ana klasörde bulunmalı.
+4. Depoda Settings > Pages bölümünü açın. Build and deployment altında Source olarak Deploy from a branch seçin.
+5. Branch olarak main, klasör olarak /(root) seçip Save'e basın.
+6. GitHub Pages adresi hazır olunca telefonda açın. İlk açılışta internet gerekir.
+7. Android'de Chrome menüsünden Uygulamayı yükle / Ana ekrana ekle; iPhone'da Safari Paylaş > Ana Ekrana Ekle seçin.
+
+Kurulumdan ve ilk açılıştan sonra hesaplayıcı çevrimdışı çalışabilir. Uygulama kodu GitHub deposunda görünür; girdiğiniz özel kur değeri ise cihazdaki tarayıcıda saklanır ve GitHub'a gönderilmez.
+
+Paket içindeki index.html GitHub Pages ana sayfasıdır. Diğer dosyaları da aynı klasöre yükleyin.
