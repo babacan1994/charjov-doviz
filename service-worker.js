@@ -1,5 +1,6 @@
-const CACHE_NAME = 'dolar-manat-min-v2';
+const CACHE_NAME = 'charjov-doviz-v3';
 const APP_FILES = [
+  './',
   './index.html',
   './dolar-manat-hesaplayici.html',
   './manifest.json',
@@ -18,10 +19,19 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin === self.location.origin &&
+      (requestUrl.pathname.endsWith('/index.html') || requestUrl.pathname.endsWith('/charjov-doviz/'))) {
+    event.respondWith(fetch(event.request).then(response => {
+      if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(event.request, response.clone()));
+      return response;
+    }).catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html'))));
+    return;
+  }
   event.respondWith(caches.match(event.request).then(cached => {
     if (cached) return cached;
     return fetch(event.request).then(response => {
-      if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+      if (response.ok && requestUrl.origin === self.location.origin) {
         const copy = response.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       }
@@ -29,6 +39,3 @@ self.addEventListener('fetch', event => {
     });
   }));
 });
-
-
-
