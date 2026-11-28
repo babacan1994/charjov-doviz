@@ -52,7 +52,54 @@
   .unit { font-size:1.2rem; }
   .swap { font-size:1.1rem; }
   .note { font-size:1.15rem; }
-} </style>
+} 
+      :root {
+      --ink:#e9edef;
+      --muted:#b4c2c8;
+      --line:#35434b;
+      --blue:#25d366;
+      --paper:#0b141a;
+    }
+
+    body {
+      background-color:#0b141a;
+      background-image:
+        radial-gradient(circle, transparent 12px, rgba(134,150,160,.12) 13px, transparent 14px),
+        radial-gradient(circle, transparent 4px, rgba(134,150,160,.1) 5px, transparent 6px),
+        linear-gradient(45deg, transparent 49%, rgba(134,150,160,.08) 50%, transparent 51%);
+      background-size:108px 112px, 54px 60px, 80px 80px;
+      color:#e9edef;
+    }
+
+    main {
+      background:rgba(17,27,33,.9);
+      border-color:#23343d;
+      box-shadow:none;
+    }
+
+    .rate {
+      background:rgba(32,44,51,.92);
+      color:#e9edef;
+    }
+
+    .rate-mark { background:#134d3c; color:#fff; }
+
+    input {
+      background:#202c33;
+      color:#e9edef;
+      border-color:#3b4a54;
+    }
+
+    input::placeholder { color:#aebac1; opacity:1; }
+    .unit { color:#c2cdd2; }
+    .swap { color:#aebac1; }
+    .swap::before, .swap::after { background:#35434b; }
+    .intro, .note { color:#b4c2c8; }
+
+    @media (max-width:1100px) {
+      main { background:transparent; }
+    }
+  </style>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icon-192.png">
