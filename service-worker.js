@@ -1,4 +1,4 @@
-const CACHE_NAME = 'charjov-doviz-v3';
+const CACHE_NAME = 'charjov-doviz-v4';
 const APP_FILES = [
   './',
   './index.html',
@@ -39,3 +39,4 @@ self.addEventListener('fetch', event => {
     });
   }));
 });
+
