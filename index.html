@@ -124,7 +124,7 @@
     let lastSource = null;
     const usdToMin = document.querySelector('#usdToMin');
     try {
-      const savedRate = localStorage.getItem('charjovManatRate18');
+      const savedRate = localStorage.getItem('charjovUsdToMinRate');
       if (savedRate && Number(savedRate) > 0) rateInput.value = savedRate;
     } catch (_) { /* Local storage may be unavailable in some browsers. */ }
     function readAmount(value) {
@@ -138,14 +138,14 @@
     }
     function updateRateLabel() {
       const manatRate = readAmount(rateInput.value);
-      if (manatRate !== null && !Number.isNaN(manatRate) && manatRate > 0) usdToMin.textContent = show(manatRate * 5);
+      if (manatRate !== null && !Number.isNaN(manatRate) && manatRate > 0) usdToMin.textContent = show(manatRate );
     }
     updateRateLabel();
     function updateFrom(source) {
       const amount = readAmount(source.value);
       const manatRate = readAmount(rateInput.value);
       if (manatRate === null || Number.isNaN(manatRate) || manatRate <= 0) return;
-      const rates = { usd: 1, tmt: manatRate, min: manatRate * 5 };
+      const rates = { usd: 1, tmt: manatRate / 5, min: manatRate  };
       fields.forEach(target => {
         if (target !== source) {
           target.value = amount === null || Number.isNaN(amount)
@@ -161,7 +161,7 @@
     rateInput.addEventListener('input', () => {
       const value = readAmount(rateInput.value);
       if (value !== null && !Number.isNaN(value) && value > 0) {
-        try { localStorage.setItem('charjovManatRate18', String(value)); } catch (_) {}
+        try { localStorage.setItem('charjovUsdToMinRate', String(value)); } catch (_) {}
         updateRateLabel();
         if (lastSource) updateFrom(lastSource);
       }
